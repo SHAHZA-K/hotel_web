@@ -1,0 +1,30 @@
+<h2>Check Availability</h2>
+
+<form method="POST">
+Check-in: <input type="date" name="check_in" required><br><br>
+Check-out: <input type="date" name="check_out" required><br><br>
+<button type="submit">Check Rooms</button>
+</form>
+
+<hr>
+
+<h2>Available Rooms</h2>
+
+{% for room in rooms %}
+<form method="POST" action="/book">
+Room {{ room[0] }} - ₹{{ room[2] }}<br>
+
+<input type="hidden" name="room" value="{{ room[0] }}">
+<input type="hidden" name="check_in" value="{{ check_in }}">
+<input type="hidden" name="check_out" value="{{ check_out }}">
+
+Name: <input name="name"><br>
+Phone: <input name="phone"><br>
+Address: <input name="address"><br>
+ID Proof: <input name="id_proof"><br>
+Email: <input name="email"><br><br>
+
+<button type="submit">Book Now</button>
+</form>
+<hr>
+{% endfor %}
